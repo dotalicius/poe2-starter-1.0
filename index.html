@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<!-- Archivo único autocontenido (datos + estilos + interacción): 461 líneas de código a propósito, para abrirlo o mandarlo sin dependencias. -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elegí el starter de malilo · Path of Exile 2 1.0</title>
+<style>
+  :root{
+    --bg:#0b0a08; --panel:#15130f; --panel2:#1d1a14; --line:#3a3225;
+    --gold:#c9a45c; --gold2:#e8cf9a; --ink:#efe7d6; --muted:#a89c86;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font:16px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif;
+  }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none; z-index:0;
+    background:radial-gradient(900px 500px at 50% -10%, #2a2114 0%, transparent 70%);
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px; position:relative; z-index:1}
+  a{color:var(--gold2)}
+  h1,h2,h3{font-family:Georgia,"Times New Roman",serif; font-weight:600; letter-spacing:.01em}
+  h1{font-size:clamp(30px,5vw,52px); line-height:1.1; margin:.2em 0}
+  h2{font-size:clamp(22px,3vw,30px); margin:0 0 6px}
+  p{margin:.5em 0}
+  .eyebrow{color:var(--gold); text-transform:uppercase; letter-spacing:.18em; font-size:12px; font-weight:700}
+  .hero{padding:56px 0 26px}
+  .hero p.lead{font-size:clamp(17px,2.2vw,20px); color:#d9cfba; max-width:70ch}
+  .hero .meta{color:var(--muted); font-size:14px; margin-top:14px}
+
+  .glosario{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:10px; margin:20px 0 10px; padding:0;
+  }
+  .glosario div{border:1px solid var(--line); border-radius:10px; padding:10px 12px; background:#13110d}
+  .glosario dt{color:var(--gold2); font-weight:700; font-size:13px; letter-spacing:.04em}
+  .glosario dd{margin:2px 0 0; color:var(--muted); font-size:13.5px}
+
+  .rule{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:28px 0}
+  section{padding:8px 0 40px}
+  .hint{color:var(--muted); font-size:14.5px; max-width:75ch}
+  .grid{display:grid; gap:14px}
+  .classes{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+  .class-card{
+    display:flex; gap:14px; align-items:stretch; text-align:left; cursor:pointer;
+    background:linear-gradient(180deg,var(--panel2),var(--panel));
+    border:1px solid var(--line); border-radius:14px; padding:12px; color:inherit;
+    font:inherit; transition:border-color .15s, transform .15s, box-shadow .15s;
+  }
+  .class-card:hover,.class-card:focus-visible{border-color:var(--gold); transform:translateY(-2px); box-shadow:0 8px 28px #0006; outline:none}
+  .class-card img{
+    width:104px; height:128px; object-fit:cover; object-position:top center;
+    border-radius:10px; border:1px solid var(--line); background:#000; flex:none;
+  }
+  .class-card .name{display:block; margin:2px 0; font-family:Georgia,serif; font-size:21px; color:var(--gold2)}
+  .class-card .attr{display:block; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted)}
+  .class-card .line{display:block; font-size:14.5px; color:#d6cbb6; margin-top:6px}
+  .badge-new{
+    display:inline-block; font-size:10.5px; font-weight:800; letter-spacing:.1em;
+    color:#1a1305; background:var(--gold); border-radius:99px; padding:2px 8px; margin-left:6px;
+    vertical-align:2px;
+  }
+  .banner{
+    display:flex; gap:20px; align-items:center; margin:18px 0 22px;
+    border:1px solid var(--line); border-radius:16px; overflow:hidden;
+    background:linear-gradient(90deg,#241d12,#15130f 60%);
+  }
+  .banner img{width:190px; height:190px; object-fit:cover; object-position:top center; flex:none}
+  .banner .txt{padding:16px 20px 16px 0}
+  .banner h2{margin:0}
+  .banner .sub{color:var(--muted); font-size:14px; margin-top:4px}
+  .banner .desc{color:#ddd3bf; margin-top:8px; max-width:60ch}
+  .asc-grid{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+  .asc-card{
+    text-align:left; cursor:pointer; color:inherit; font:inherit;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:16px 16px 14px; transition:border-color .15s, transform .15s;
+    display:flex; flex-direction:column;
+  }
+  .asc-card:hover,.asc-card:focus-visible{border-color:var(--gold); transform:translateY(-2px); outline:none}
+  .asc-head{display:flex; justify-content:space-between; gap:12px; align-items:flex-start}
+  .asc-card .name{display:block; font-family:Georgia,serif; font-size:22px; color:var(--gold2)}
+  .asc-card .tag{display:block; color:var(--gold); font-size:13px; margin-top:2px}
+  .portrait{width:90px;height:70px;object-fit:cover;border:1px solid var(--line);border-radius:6px;background:#000;flex:none}
+  .asc-card .desc{display:block; font-size:14.5px; margin:10px 0 4px}
+  .asc-card .loop{display:block; font-size:14px; color:#cfc3ad; border-left:2px solid var(--line); padding-left:10px; margin:8px 0}
+  .tags{display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 6px}
+  .tagchip{font-size:11.5px; color:#d9c9a5; border:1px solid var(--line); border-radius:99px; padding:2px 8px}
+  .sig{display:block; font-size:12.5px; color:var(--muted); margin-top:2px}
+  .sig b{color:#cbbd9f; font-weight:600}
+  .pick{display:block; font-size:14px; margin-top:10px; color:#e3d8c2}
+  .pick::before{content:"Elegí esta si "; color:var(--gold)}
+  .note{display:block; font-size:12.5px; color:var(--muted); font-style:italic; margin-top:8px}
+  .back{
+    background:none; border:1px solid var(--line); color:var(--muted); font:inherit; font-size:13.5px;
+    border-radius:99px; padding:5px 12px; cursor:pointer;
+  }
+  .back:hover{border-color:var(--gold); color:var(--gold2)}
+  .summary{
+    border:1px solid var(--gold); border-radius:16px; padding:26px;
+    background:linear-gradient(180deg,#241d12,#14110c);
+  }
+  .summary .choice{font-size:clamp(24px,4vw,38px); font-family:Georgia,serif; color:var(--gold2); margin:6px 0 4px}
+  .summary .detail{color:#ddd3bf}
+  .summary .actions{display:flex; gap:10px; flex-wrap:wrap; margin-top:18px}
+  .btn{
+    background:var(--gold); color:#1a1305; border:0; border-radius:99px; padding:10px 18px;
+    font:inherit; font-weight:700; cursor:pointer;
+  }
+  .btn.ghost{background:transparent; color:var(--gold2); border:1px solid var(--line); font-weight:600}
+  .btn:hover{filter:brightness(1.08)}
+  .toast{color:var(--gold2); font-size:13.5px; align-self:center}
+
+  .overlay{position:fixed; inset:0; z-index:50; display:grid; place-items:center; padding:20px; background:#000c}
+  .overlay[hidden]{display:none}
+  .overlay .box{
+    width:100%; max-width:430px; text-align:center; padding:26px; border-radius:18px;
+    border:1px solid var(--gold); background:linear-gradient(180deg,#241d12,#14110c);
+    animation:pop .18s ease-out; box-shadow:0 24px 80px #000a;
+  }
+  .overlay h2{margin:0 0 6px}
+  #ovText{color:#ddd3bf}
+  .ov-actions{display:flex; gap:10px; justify-content:center; flex-wrap:wrap; margin-top:18px}
+  #confetti{position:fixed; inset:0; width:100%; height:100%; pointer-events:none}
+  #partyStage .drum{font-size:86px; line-height:1; animation:hit .22s infinite alternate; filter:drop-shadow(0 0 20px #c9a45c66)}
+  .tan{font-family:Georgia,serif; font-size:26px; color:var(--gold2); letter-spacing:.06em; margin-top:4px}
+  .party-name{font-family:Georgia,serif; font-size:22px; color:var(--ink); margin:8px 0 2px}
+  .party-sub{color:var(--muted); font-size:13.5px}
+  @keyframes hit{from{transform:scale(1) rotate(-5deg)}to{transform:scale(1.14) rotate(5deg)}}
+  @keyframes pop{from{transform:scale(.92); opacity:0}}
+  @media (prefers-reduced-motion:reduce){#partyStage .drum{animation:none}}
+  footer{color:var(--muted); font-size:13px; padding:10px 0 46px}
+  @media (max-width:560px){
+    .banner{flex-direction:column; align-items:flex-start}
+    .banner img{width:100%; height:210px}
+    .banner .txt{padding:0 18px 18px}
+    .portrait{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important; scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <div class="eyebrow">Para malila · Path of Exile 2 · 1.0 · 11 de diciembre de 2026</div>
+    <h1>Elegí el starter de malilo para la 1.0</h1>
+    <p class="lead">
+      malila, es un juego de rol y acción: caminás por el mapa matando monstruos y juntando
+      equipo para hacerte más fuerte. Arranca una <strong>liga</strong> nueva (una temporada
+      donde todos empiezan de cero) y quiero que elijas vos, cotita, con qué personaje la empiezo.
+    </p>
+
+    <dl class="glosario">
+      <div><dt>Starter</dt><dd>el primer personaje de la temporada.</dd></div>
+      <div><dt>Clase</dt><dd>cómo pelea, con qué arma y de qué estilo.</dd></div>
+      <div><dt>Especialización</dt><dd>se elige más adelante y le cambia el estilo a la clase.</dd></div>
+      <div><dt>Liga</dt><dd>la temporada nueva; todos arrancan de cero.</dd></div>
+    </dl>
+
+    <p class="lead">
+      Hay cuatro clases: <strong>Warrior</strong>, <strong>Mercenary</strong>,
+      <strong>Duelist</strong> y <strong>Shadow</strong>. Las dos últimas son nuevas, salen con esta versión.
+    </p>
+    <p class="meta">9 especializaciones · Elegí una clase, después una especialización, y al final te queda un resumen para copiar.</p>
+  </header>
+
+  <div class="rule"></div>
+
+  <main>
+    <section id="step1" aria-labelledby="t1">
+      <h2 id="t1">1 · Elegí la clase</h2>
+      <p class="hint">Pensá en cómo te gustaría verlo pelear a malilo. No hay opción incorrecta: cambia el estilo, no la dificultad.</p>
+      <div id="classGrid" class="grid classes"></div>
+    </section>
+
+    <section id="step2" hidden aria-labelledby="t2">
+      <button class="back" id="backBtn" type="button">← cambiar clase</button>
+      <div id="banner" class="banner"></div>
+      <h2 id="t2">2 · Elegí la especialización</h2>
+      <p class="hint">
+        Se elige unas horas después de empezar, en el Acto 2 de la historia. Después no se puede
+        cambiar: es la decisión más importante de las dos que vas a tomar.
+      </p>
+      <div id="ascGrid" class="grid asc-grid"></div>
+    </section>
+
+    <section id="step3" hidden aria-labelledby="t3">
+      <h2 id="t3">3 · Tu elección</h2>
+      <div class="summary">
+        <div class="eyebrow">La elección de malila para la liga</div>
+        <div id="sumChoice" class="choice"></div>
+        <div id="sumDetail" class="detail"></div>
+        <div class="actions">
+          <button class="btn" id="copyBtn" type="button">Copiar y mandárselo a malilo</button>
+          <button class="btn ghost" id="againBtn" type="button">Elegir otra clase</button>
+          <span class="toast" id="toast" role="status" aria-live="polite"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="overlay" class="overlay" hidden>
+    <canvas id="confetti"></canvas>
+    <div class="box" role="dialog" aria-modal="true" aria-labelledby="ovTitle">
+      <div id="askStage">
+        <h2 id="ovTitle">¿Estás segura de esto?</h2>
+        <p id="ovText"></p>
+        <div class="ov-actions">
+          <button class="btn" id="ovYes" type="button">Sí, dale</button>
+          <button class="btn ghost" id="ovNo" type="button">Mejor no</button>
+        </div>
+      </div>
+      <div id="partyStage" hidden>
+        <div class="drum" aria-hidden="true">🥁</div>
+        <div class="tan">¡TAN! ¡TAN! ¡TAAAN!</div>
+        <p class="party-name" id="partyName"></p>
+        <p class="party-sub">Anotado, cotita.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>
+      Datos de clases y especializaciones tomados de <a href="https://poe2db.tw/us/Ascendancy_class" target="_blank" rel="noopener">poe2db</a>
+      y de las notas del parche 1.0.0 (11/12/2026). Las imágenes salen del CDN de poe2db y del
+      sitio oficial del juego. Sin internet se lee igual; solo faltan las ilustraciones.
+    </p>
+    <p>La lista está recortada a cuatro clases, a pedido. Cualquier cosa que elijas va a estar bien, cotita.</p>
+  </footer>
+</div>
+
+<script>
+const CDN = "https://cdn.poe2db.tw/image/art/2dart/baseclassillustrations/";
+const CLASSES = [
+  {
+    id:"warrior", name:"Warrior", weapon:"martillo y escudo",
+    line:"El fortachón: martillo enorme, golpes lentos y mucha resistencia. Es el que más perdona si algo sale mal.",
+    img: CDN+"warriorbaseillustration.webp",
+    asc:[
+      { id:"warbringer", name:"Warbringer", tag:"Tótems y gritos",
+        desc:"Pone unos tótems (postes tallados) en el piso que atacan solos, y grita para hacerse más fuerte. También les rompe la defensa a los monstruos.",
+        loop:"Grita, planta tótems y pega con el martillo. Los tótems atacan mientras él golpea.",
+        tags:["Tótems","Gritos","Rompe defensas"],
+        sig:["Tótems que pelean solos","Gritos que lo mejoran","Les rompe la defensa"],
+        pick:"te gusta la idea de pelear con ayudantes que no se cansan." },
+      { id:"smith", name:"Smith of Kitava", tag:"Fuego y armas propias",
+        desc:"Pelea con fuego: prende todo y se fabrica armas en el aire. El fuego además lo hace más difícil de matar.",
+        loop:"Pega con llamas, invoca armas y aguanta gracias al fuego.",
+        tags:["Fuego","Aguanta","Armas propias"],
+        sig:["Todo se prende fuego","Se crea armas","Aguanta más"],
+        pick:"te gusta el fuego y querés algo simple y resistente." }
+    ]
+  },
+  {
+    id:"mercenary", name:"Mercenary", weapon:"ballesta y explosivos",
+    line:"Pelea de lejos con ballesta y elige qué bala usar según el monstruo: fuego, hielo, rayo o explosivos.",
+    img: CDN+"mercenarybaseillustration.webp",
+    asc:[
+      { id:"witchhunter", name:"Witchhunter", tag:"Rematar y hacer explotar",
+        desc:"Marca a los monstruos, les rompe la defensa y los mata de un golpe cuando están débiles. Los cuerpos explotan y lastiman a los de al lado.",
+        loop:"Dispara ráfagas, rompe la defensa y remata. Lo que cae explota.",
+        tags:["Ballesta","Remate","Explosiones"],
+        sig:["Marca y remata","Explosiones en cadena","Buena defensa"],
+        pick:"te gusta la idea de cazar monstruos con precisión." },
+      { id:"gemling", name:"Gemling Legionnaire", tag:"Piedras mágicas en el cuerpo",
+        desc:"Se mete gemas (piedras mágicas) en el cuerpo para hacerse más fuerte. Se arma como un rompecabezas antes de pelear.",
+        loop:"Elige bien sus gemas y después pega con lo que armó.",
+        tags:["Gemas","Rompecabezas","Se adapta"],
+        sig:["Sube sus números","Cambia según las gemas","La más de armar"],
+        pick:"te gusta armar cosas pieza por pieza. Es la más complicada de las nueve." },
+      { id:"tactician", name:"Tactician", tag:"Banderas y torres",
+        desc:"Pone banderas y torres que pelean por él, y hace más fuertes a los que están cerca.",
+        loop:"Planta banderas y torres, y dispara desde atrás mientras ellas atacan.",
+        tags:["Banderas","Torres","Pelea de lejos"],
+        sig:["Torres que disparan","Banderas que mejoran","Pelea desde atrás"],
+        pick:"te gusta mandar en vez de pelear de frente." }
+    ]
+  },
+  {
+    id:"duelist", name:"Duelist", weapon:"espada", isNew:true,
+    line:"El nuevo: espadachín de arena. Frena los golpes con la espada y cambia de estilo en plena pelea.",
+    img: CDN+"duelistbaseillustration.webp",
+    asc:[
+      { id:"knight", name:"Knight", tag:"Compañero y carro de guerra", isNew:true,
+        desc:"Tiene un compañero que pelea a su lado y al que le puede dar armas y armadura. Además planta banderas y entra con un carro atropellando.",
+        loop:"Manda al compañero, planta una bandera y entra con el carro para tirar a todos.",
+        tags:["Compañero","Banderas","Carro"],
+        sig:["Compañero al que equipa","Banderas","Carro que atropella"],
+        pick:"te gusta la idea de pelear acompañado." },
+      { id:"masteratarms", name:"Master at Arms", tag:"Tres armas y una que se tira", isNew:true,
+        desc:"Lleva tres juegos de armas distintos y tira el arma al piso para que explote con fuego, hielo o rayo.",
+        loop:"Tira el arma, la hace explotar con sus golpes y cambia de arma según la pelea.",
+        tags:["Tres armas","Arma que explota","Combinaciones"],
+        sig:["Tres juegos de armas","Arma que explota","Muchas combinaciones"],
+        pick:"te gustan los desafíos y no te asustan las teclas." }
+    ]
+  },
+  {
+    id:"shadow", name:"Shadow", weapon:"dagas y trampas", isNew:true,
+    line:"El otro nuevo: se esconde, deja un clon y arma trampas antes de atacar. Rápido, pero si lo agarran, sufre.",
+    img: CDN+"shadowbaseillustration.webp",
+    asc:[
+      { id:"assassin", name:"Assassin", tag:"Racha de muertes y almas", isNew:true,
+        desc:"Mientras más mata, más fuerte se pone. Si le pegan, desaparece. Junta almas y las cambia por poderes.",
+        loop:"Mata, junta una racha, mata al más grande y se vuelve a esconder.",
+        tags:["Esconderse","Racha","Remate"],
+        sig:["Se hace más fuerte matando","Desaparece si le pegan","Almas por poderes"],
+        pick:"te gusta la idea del asesino que aparece de la nada.",
+        portrait:"https://pathofexile2.com/protected/image/poe2/early-access/character-classes/portraits/assassin.webp?key=F0y1kZXhJWWnWgS0ePVPgg" },
+      { id:"infiltrator", name:"Infiltrator", tag:"Trampas y clones", isNew:true,
+        desc:"Pone trampas en el piso y las hace explotar todas juntas. Prepara la pelea antes de que empiece.",
+        loop:"Llena la zona de trampas, se esconde y las detona cuando el monstruo ya está adentro.",
+        tags:["Trampas","Clon","Esconderse"],
+        sig:["Trampas encadenadas","Clon que distrae","Prepara la emboscada"],
+        pick:"te gusta preparar la emboscada con tiempo.",
+        portrait:"https://pathofexile2.com/protected/image/poe2/early-access/character-classes/portraits/inflitrator.webp?key=FdkUnbB5WaQElH94m-8oBg" }
+    ]
+  }
+];
+
+const state = { classId:null, ascId:null };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function classById(id){ return CLASSES.find(c => c.id === id); }
+function ascById(c, id){ return c.asc.find(a => a.id === id); }
+
+function imgTag(src, alt, cls){
+  return `<img src="${esc(src)}" alt="${esc(alt)}" class="${cls}" loading="lazy" onerror="this.style.display='none'">`;
+}
+function renderClasses(){
+  $("#classGrid").innerHTML = CLASSES.map(c => `
+    <button class="class-card" type="button" data-class="${c.id}" aria-label="Elegir ${esc(c.name)}">
+      ${imgTag(c.img, "Ilustración de " + c.name, "")}
+      <span>
+        <span class="attr">Pelea con ${esc(c.weapon)}</span>
+        <span class="name">${esc(c.name)}${c.isNew ? '<span class="badge-new">NUEVA</span>' : ""}</span>
+        <span class="line">${esc(c.line)}</span>
+      </span>
+    </button>`).join("");
+}
+
+function renderBanner(c){
+  $("#banner").innerHTML = `
+    ${imgTag(c.img, "Ilustración de " + c.name, "")}
+    <div class="txt">
+      <h2>${esc(c.name)}${c.isNew ? '<span class="badge-new">NUEVA EN 1.0</span>' : ""}</h2>
+      <div class="sub">Pelea con ${esc(c.weapon)}</div>
+      <p class="desc">${esc(c.line)}</p>
+    </div>`;
+}
+
+function renderAsc(c){
+  $("#ascGrid").innerHTML = c.asc.map(a => `
+    <button class="asc-card" type="button" data-asc="${a.id}" aria-label="Elegir ${esc(a.name)}">
+      <span class="asc-head">
+        <span>
+          <span class="name">${esc(a.name)}${a.isNew ? '<span class="badge-new">NUEVA</span>' : ""}</span>
+          <span class="tag">${esc(a.tag)}</span>
+        </span>
+        ${a.portrait ? imgTag(a.portrait, "Retrato de " + a.name, "portrait") : ""}
+      </span>
+      <span class="desc">${esc(a.desc)}</span>
+      <span class="loop">${esc(a.loop)}</span>
+      <span class="tags">${a.tags.map(t => `<span class="tagchip">${esc(t)}</span>`).join("")}</span>
+      <span class="pick">${esc(a.pick)}</span>
+      <span class="sig"><b>Lo que la hace distinta:</b> ${a.sig.map(esc).join(" · ")}</span>
+      ${a.note ? `<span class="note">${esc(a.note)}</span>` : ""}
+    </button>`).join("");
+}
+
+function selectClass(id){
+  state.classId = id; state.ascId = null;
+  const c = classById(id);
+  renderBanner(c); renderAsc(c);
+  $("#step2").hidden = false; $("#step3").hidden = true;
+  $("#step2").scrollIntoView({block:"start"});
+}
+
+function selectAsc(id){
+  state.ascId = id;
+  const c = classById(state.classId), a = ascById(c, id);
+  $("#sumChoice").textContent = `${c.name} → ${a.name}`;
+  $("#sumDetail").innerHTML = `${esc(a.desc)} <br><span class="note">${esc(a.tag)}</span>`;
+  $("#step3").hidden = false;
+  $("#toast").textContent = "";
+  $("#step3").scrollIntoView({block:"center"});
+}
+
+function reset(){
+  state.classId = null; state.ascId = null;
+  $("#step2").hidden = true; $("#step3").hidden = true;
+  $("#step1").scrollIntoView({block:"start"});
+}
+
+let pending = null;
+
+function ask(kind, id, label){
+  pending = { kind, id, label };
+  $("#ovText").textContent = kind === "class"
+    ? `Vas a elegir la clase ${label}.`
+    : `Vas a elegir ${label}.`;
+  $("#askStage").hidden = false;
+  $("#partyStage").hidden = true;
+  $("#overlay").hidden = false;
+  $("#ovYes").focus();
+}
+
+function closeOverlay(){
+  $("#overlay").hidden = true;
+  pending = null;
+}
+
+function celebrate(label){
+  $("#askStage").hidden = true;
+  $("#partyStage").hidden = false;
+  $("#partyName").textContent = label;
+  burst();
+  const wait = matchMedia("(prefers-reduced-motion: reduce)").matches ? 800 : 2100;
+  setTimeout(() => {
+    const p = pending;
+    closeOverlay();
+    if (!p) return;
+    if (p.kind === "class") selectClass(p.id); else selectAsc(p.id);
+  }, wait);
+}
+
+function burst(){
+  const cv = $("#confetti"), ctx = cv.getContext("2d");
+  cv.width = innerWidth; cv.height = innerHeight;
+  const colors = ["#c9a45c", "#e8cf9a", "#efe7d6", "#8c6d3f", "#d06060"];
+  const ps = Array.from({ length: 140 }, () => ({
+    x: innerWidth / 2 + (Math.random() - .5) * 160,
+    y: innerHeight * .42,
+    vx: (Math.random() - .5) * 9,
+    vy: -Math.random() * 11 - 3,
+    g: .28,
+    r: Math.random() * 6 + 3,
+    rot: Math.random() * 6,
+    vr: (Math.random() - .5) * .3,
+    c: colors[Math.floor(Math.random() * colors.length)]
+  }));
+  const t0 = performance.now();
+  (function frame(t){
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    for (const p of ps){
+      p.vy += p.g; p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+      ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+      ctx.fillStyle = p.c; ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * .6);
+      ctx.restore();
+    }
+    if (t - t0 < 2200) requestAnimationFrame(frame);
+    else ctx.clearRect(0, 0, cv.width, cv.height);
+  })(t0);
+}
+
+$("#classGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-class]");
+  if (b) ask("class", b.dataset.class, classById(b.dataset.class).name);
+});
+$("#ascGrid").addEventListener("click", e => {
+  const b = e.target.closest("[data-asc]");
+  if (!b) return;
+  const c = classById(state.classId), a = ascById(c, b.dataset.asc);
+  ask("asc", a.id, `${c.name} → ${a.name}`);
+});
+$("#ovYes").addEventListener("click", () => { if (pending) celebrate(pending.label); });
+$("#ovNo").addEventListener("click", closeOverlay);
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !$("#overlay").hidden) closeOverlay(); });
+$("#backBtn").addEventListener("click", reset);
+$("#againBtn").addEventListener("click", reset);
+
+$("#copyBtn").addEventListener("click", async () => {
+  if (!state.classId || !state.ascId) return;
+  const c = classById(state.classId), a = ascById(c, state.ascId);
+  const text = `Starter de malilo para la 1.0: ${c.name} → ${a.name}.`;
+  try {
+    await navigator.clipboard.writeText(text);
+    $("#toast").textContent = "Copiado, cotita.";
+  } catch {
+    $("#toast").textContent = text;
+  }
+});
+
+renderClasses();
+</script>
+</body>
+</html>
